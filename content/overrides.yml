@@ -1,0 +1,64 @@
+# Fine-tuning by catalog ID, without touching code.
+
+# Change how any catalog item is shown (title or publication name).
+retitle:
+  CAT-005: { title: "Teenagers will lead the charge and demand change at March for Our Lives" }
+  CAT-060: { title: "Brief of Current and Former Student School Board Members, Mahanoy Area School District v. B.L." }
+  CAT-061: { title: "Brief of Former Student Members of Maryland Boards of Education, Spiegel v. Board of Education of Howard County", publication: "Court of Appeals of Maryland" }
+  CAT-065: { title: "Testimony on HB 532, the Driver's Education Assistance Grant Program" }
+  CAT-100: { title: "Speaking at the National Action Network after receiving the National Youth Award" }
+  CAT-150: { title: "King Day Breakfast in Washington: schedule and honorees" }
+  CAT-002: { publication: "RealClearPolitics (CBS News)" }
+
+# Hide catalog items everywhere, even if a highlight lists them.
+hide: []
+
+# Swap the image on any highlight tile: highlight id -> photos/name.jpg or IMG_###
+images: {}
+
+# Reorder highlights: list ids in the order you want. Empty keeps highlights.yml order.
+highlightOrder: []
+
+# "Selected" pieces on the Writing page (6 to 8), in this order. The first 3 also show on
+# the home page.
+selectedWriting:
+  - CAT-147
+  - CAT-128
+  - CAT-187
+  - CAT-104
+  - CAT-084
+  - CAT-162
+  - CAT-081
+  - CAT-065
+
+# Photos from news outlets (the Photos sheet in the catalog) appear in the gallery only if
+# listed here. caption, credit and date are optional.
+galleryOutletPhotos:
+  - id: IMG_011
+    caption: Sworn in as the 42nd Student Member of the Board
+    credit: Montgomery Community Media
+    date: 2019-07-08
+  - id: IMG_012
+    caption: With my student advisory council
+    credit: Uma Fox, The Tide
+    date: "2019"
+  - id: IMG_002
+    caption: Student activists after the 2018 school walkouts
+    credit: Liz Lynch, Bethesda Magazine
+    date: "2018"
+  - id: IMG_009
+    caption: Campaigning at Walter Johnson High School
+    credit: Ethan Schwager, The Pitch
+    date: "2019"
+  - id: IMG_003
+    caption: Speaking after receiving the National Action Network's National Youth Award
+    credit: Wikimedia Commons, CC0
+    date: 2019-01-21
+  - id: IMG_023
+    caption: Testifying before the Montgomery County Board of Education
+    credit: Dani Miller, The Churchill Observer
+    date: "2019"
+  - id: IMG_020
+    caption: Handing off the seat to the next Student Member, Nick Asante
+    credit: Courtesy Nick Asante
+    date: 2020-07-24

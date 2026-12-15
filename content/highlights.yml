@@ -1,0 +1,93 @@
+# The big things. Each one is a tile on the home page and a section on the Work page.
+#
+#   id       anchor on the Work page (/work#id); keep it short and lowercase
+#   title    short title on the tile
+#   years    shown next to the title
+#   line     at most one line on the home tile
+#   body     two or three sentences on the Work page
+#   image    a file in content/photos (photos/name.jpg) or a catalog image ID (IMG_011).
+#            Leave it out to get a typographic tile; "type" sets the words on that tile.
+#   sources  catalog IDs, best first. The Work page shows up to 5 as link cards.
+#   link     where the home tile goes (defaults to /work#id)
+
+- id: board
+  title: Student Member of the Board
+  years: 2019–2020
+  line: Elected to the Montgomery County Board of Education at 17, with 54,337 votes.
+  body:
+    - >-
+      In 2019 I was elected the 42nd Student Member of the Montgomery County Board of
+      Education, with 54,337 votes.
+    - >-
+      On the board I proposed letting school sports count toward PE credit, pushed for
+      driver's education partnerships, and was part of the debate over school resource
+      officers. In 2024 I testified before the Maryland House Ways and Means Committee for
+      the state's driver's education grant bill, HB 532.
+  image: IMG_011
+  sources: [CAT-017, CAT-030, CAT-086, CAT-119, CAT-065]
+
+- id: gun-violence
+  title: Gun violence prevention
+  years: 2018–2022
+  line: Walkouts, March For Our Lives, and four years of pushing Maryland to act.
+  body:
+    - >-
+      In 2018 I spoke at the National Walkout Day rally on Capitol Hill and joined
+      Montgomery County's student leaders at March For Our Lives.
+    - >-
+      I kept at it with an open letter to young Hill staffers in Roll Call and, in 2022, a
+      Washington Post op-ed on how little had changed in Maryland since our first protest.
+  image: IMG_002
+  sources: [CAT-005, CAT-002, CAT-004, CAT-104, CAT-147]
+
+- id: supreme-court
+  title: Supreme Court amicus brief
+  years: "2021"
+  line: Co-signed a brief to the U.S. Supreme Court with student board members.
+  body:
+    - >-
+      In Mahanoy Area School District v. B.L., I joined current and former student school
+      board members from across the country on an amicus brief to the U.S. Supreme Court.
+    - >-
+      Later that year I co-signed a brief from former student members of Maryland's boards of
+      education in Spiegel v. Board of Education of Howard County.
+  type: ["No. 20-255", "Mahanoy v. B.L."]
+  sources: [CAT-060, CAT-061]
+
+- id: nan-award
+  title: National Youth Award
+  years: "2019"
+  line: Honored by the National Action Network at its King Day breakfast.
+  body:
+    - >-
+      In January 2019 the National Action Network honored me with its National Youth Award
+      at its King Day breakfast in Washington, and I spoke after receiving it.
+  image: IMG_003
+  sources: [CAT-150, CAT-100]
+
+- id: writing
+  title: Writing
+  years: 2018–now
+  line: Op-eds in The Washington Post and a column in Bethesda Magazine.
+  body:
+    - >-
+      I've written for The Washington Post on school segregation in Montgomery County and on
+      gun violence in Maryland.
+    - >-
+      From 2020 to 2022 I co-wrote Rising Voices, an opinion column in Bethesda Magazine.
+      New writing is on Substack.
+  type: ["The Washington Post", "Bethesda Magazine", "Substack"]
+  sources: [CAT-128, CAT-147, CAT-187, CAT-162, CAT-081]
+
+- id: work
+  title: Work and education
+  line: Strategic Education, AccredIt, Cornell and Harvard.
+  body:
+    - >-
+      I'm a Senior Vertical Performance Analyst at Strategic Education, Inc., and founded
+      and led AccredIt, an edtech company that automated regulatory compliance for schools.
+    - >-
+      I studied Government and Philosophy at Cornell and Education Policy and Statistics at
+      Harvard.
+  image: photos/steps.jpg
+  link: /about
