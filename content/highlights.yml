@@ -6,7 +6,9 @@
 #   line     at most one line on the home tile
 #   body     two or three sentences on the Work page
 #   image    a file in content/photos (photos/name.jpg) or a catalog image ID (IMG_011).
-#            Leave it out to get a typographic tile; "type" sets the words on that tile.
+#   documents  instead of a photo: one or two page images from content/documents (a path, or
+#            src plus alt), shown as sheets of paper. With neither image nor documents,
+#            the tile is typographic and "type" sets its words.
 #   sources  catalog IDs, best first. The Work page shows up to 5 as link cards.
 #   link     where the home tile goes (defaults to /work#id)
 
@@ -51,6 +53,11 @@
     - >-
       Later that year I co-signed a brief from former student members of Maryland's boards of
       education in Spiegel v. Board of Education of Howard County.
+  documents:
+    - src: documents/mahanoy-brief.jpg
+      alt: Cover of the amicus brief in Mahanoy Area School District v. B.L., Supreme Court No. 20-255
+    - src: documents/spiegel-brief.jpg
+      alt: Cover of the amici brief in Spiegel v. Board of Education of Howard County, Court of Appeals of Maryland
   type: ["No. 20-255", "Mahanoy v. B.L."]
   sources: [CAT-060, CAT-061]
 
@@ -76,6 +83,7 @@
     - >-
       From 2020 to 2022 I co-wrote Rising Voices, an opinion column in Bethesda Magazine.
       New writing is on Substack.
+  image: photos/board.jpg
   type: ["The Washington Post", "Bethesda Magazine", "Substack"]
   sources: [CAT-128, CAT-147, CAT-187, CAT-162, CAT-081]
 

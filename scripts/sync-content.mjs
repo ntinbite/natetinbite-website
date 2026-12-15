@@ -11,7 +11,7 @@ const root = process.cwd();
 const contentDir = path.join(root, "content");
 const publicDir = path.join(root, "public", "media");
 const cacheDir = path.join(root, ".content-cache");
-const folders = ["photos", "images", "writing-snapshots"];
+const folders = ["photos", "images", "documents", "writing-snapshots"];
 const imageExt = /\.(jpe?g|png|webp|avif)$/i;
 
 async function exists(p) {

@@ -54,10 +54,13 @@ links:
   substackFeed: https://natetinbite.substack.com/feed
   linkedin: https://www.linkedin.com/in/natetinbite/
 
+# Photo behind the big Substack tile (until a post with its own image takes its place).
+substackImage: photos/paper.jpg
+
 # Order of the sections on the home page. Remove a line to hide that section.
 sections:
-  - highlights
   - writing
+  - highlights
   - photos
   - about
 

@@ -1,7 +1,27 @@
 @import "tailwindcss";
 
-/* Theme: dark by default (soft charcoal, not black), light as the alternative. */
+/* Theme: bright warm white by default, soft charcoal (not black) as the dark mode. */
 :root {
+  --bg: #fbfaf7;
+  --bg-raised: #f1efea;
+  --fg: #141517;
+  --muted: #5b5a55;
+  --faint: #8d8b85;
+  --line: rgb(20 21 23 / 0.09);
+  --accent: #8a6a2f;
+  --accent-ink: #fbfaf7;
+  --stage: #1d2024;
+  /* Layered, soft shadows: a tight contact shadow plus a wide, faint ambient one. */
+  --shadow-card: 0 1px 1px rgb(30 26 20 / 0.04), 0 4px 10px -2px rgb(30 26 20 / 0.06),
+    0 18px 36px -12px rgb(30 26 20 / 0.14);
+  --shadow-card-hover: 0 1px 1px rgb(30 26 20 / 0.04), 0 10px 22px -6px rgb(30 26 20 / 0.1),
+    0 34px 64px -18px rgb(30 26 20 / 0.24);
+  --shadow-soft: 0 1px 1px rgb(30 26 20 / 0.03), 0 8px 24px -10px rgb(30 26 20 / 0.12);
+  --card: #ffffff;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
   --bg: #16181b;
   --bg-raised: #1d2024;
   --fg: #ecebe6;
@@ -10,21 +30,14 @@
   --line: rgb(236 235 230 / 0.1);
   --accent: #c9a96e;
   --accent-ink: #16181b;
-  --scrim: 22 24 27;
+  --stage: #202328;
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 2px 6px rgb(0 0 0 / 0.25),
+    0 22px 44px -16px rgb(0 0 0 / 0.6);
+  --shadow-card-hover: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 6px 14px rgb(0 0 0 / 0.3),
+    0 40px 72px -20px rgb(0 0 0 / 0.75);
+  --shadow-soft: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 12px 28px -14px rgb(0 0 0 / 0.55);
+  --card: #1c1f23;
   color-scheme: dark;
-}
-
-:root[data-theme="light"] {
-  --bg: #f4f2ed;
-  --bg-raised: #ebe8e1;
-  --fg: #17181a;
-  --muted: #5c5b57;
-  --faint: #8b8984;
-  --line: rgb(23 24 26 / 0.1);
-  --accent: #8a6a2f;
-  --accent-ink: #f4f2ed;
-  --scrim: 22 24 27;
-  color-scheme: light;
 }
 
 @theme inline {
@@ -36,6 +49,11 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
+  --color-card: var(--card);
+  --color-stage: var(--stage);
+  --shadow-card: var(--shadow-card);
+  --shadow-card-hover: var(--shadow-card-hover);
+  --shadow-soft: var(--shadow-soft);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -47,6 +65,11 @@ html {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   scroll-behavior: smooth;
+}
+
+/* Lenis does the smooth scrolling when it runs. */
+html.lenis {
+  scroll-behavior: auto;
 }
 
 body {
@@ -70,6 +93,46 @@ body {
 /* Section anchors land below the fixed header. */
 [id] {
   scroll-margin-top: 6rem;
+}
+
+/* Cards float on a soft shadow and lift a little on hover. */
+.lift {
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.6s var(--ease-out-soft), transform 0.6s var(--ease-out-soft),
+    border-color 0.3s ease, background-color 0.3s ease;
+}
+.lift:hover,
+.lift:focus-visible {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-3px);
+}
+.lift-soft {
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow 0.5s var(--ease-out-soft), transform 0.5s var(--ease-out-soft),
+    border-color 0.3s ease, background-color 0.3s ease;
+}
+.lift-soft:hover,
+.lift-soft:focus-visible {
+  box-shadow: var(--shadow-card);
+  transform: translateY(-2px);
+}
+
+/* Brief covers shown as sheets of paper on the Supreme Court tile. */
+.sheet {
+  transition: transform 0.9s var(--ease-out-soft), box-shadow 0.9s var(--ease-out-soft);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 18px 40px -12px rgb(0 0 0 / 0.55);
+}
+.sheet-back {
+  transform: rotate(-5deg);
+}
+.sheet-front {
+  transform: rotate(4deg);
+}
+.group:hover .sheet-back {
+  transform: translate(-6%, -2%) rotate(-8deg);
+}
+.group:hover .sheet-front {
+  transform: translate(5%, -3%) rotate(6deg);
 }
 
 /* Gentle image zoom on hover, used by every image tile. */
@@ -99,7 +162,10 @@ body {
   .zoom-img {
     transition: none;
   }
-  .group:hover .zoom-img {
+  .group:hover .zoom-img,
+  .group:hover .sheet,
+  .lift:hover,
+  .lift-soft:hover {
     transform: none;
   }
 }

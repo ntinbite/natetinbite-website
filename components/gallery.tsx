@@ -156,6 +156,7 @@ function Lightbox({
           role="dialog"
           aria-modal="true"
           aria-label={p.caption ?? p.alt}
+          data-lenis-prevent
           className="fixed inset-0 z-[90] flex flex-col bg-[#0d0e10]/95 text-white backdrop-blur-md"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

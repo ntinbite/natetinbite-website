@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Instrument_Serif } from "next/font/google";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 import { getSite } from "@/lib/content";
 import { Header } from "@/components/header";
@@ -37,18 +38,18 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = {
   themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbfaf7" },
     { media: "(prefers-color-scheme: dark)", color: "#16181b" },
-    { media: "(prefers-color-scheme: light)", color: "#f4f2ed" },
   ],
 };
 
-// Applies the saved theme before first paint, so there is no flash. Dark is the default.
-const themeScript = `try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t}else{document.documentElement.dataset.theme='dark'}}catch(e){document.documentElement.dataset.theme='dark'}`;
+// Applies the saved theme before first paint, so there is no flash. Light is the default.
+const themeScript = `try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t}else{document.documentElement.dataset.theme='light'}}catch(e){document.documentElement.dataset.theme='light'}`;
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const site = await getSite();
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${sans.variable} ${serif.variable}`}>
+    <html lang="en" data-theme="light" suppressHydrationWarning className={`${sans.variable} ${serif.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

@@ -33,6 +33,7 @@ export type SiteConfig = {
   education: { school: string; degree: string }[];
   aboutPhoto?: string;
   links: { substack: string; substackFeed?: string; linkedin: string };
+  substackImage?: string;
   sections: string[];
   useSnapshots: boolean;
 };
@@ -55,6 +56,7 @@ export type Highlight = {
   body: string[];
   image?: Media;
   type?: string[];
+  documents: Media[];
   sources: CatalogItem[];
   href: string;
 };
@@ -72,7 +74,12 @@ type Overrides = {
   images?: Record<string, string>;
   highlightOrder?: string[];
   selectedWriting?: string[];
-  galleryOutletPhotos?: { id: string; caption?: string; credit?: string; date?: string | Date }[];
+  galleryOutletPhotos?: {
+    id: string;
+    caption?: string;
+    credit?: string;
+    date?: string | Date;
+  }[];
 };
 
 /* ---------- small helpers ---------- */
@@ -124,7 +131,10 @@ export const getSite = cache(async (): Promise<SiteConfig> => {
     name: site.name ?? "Nate Tinbite",
     oneLiner: site.oneLiner ?? "",
     url: (site.url ?? "https://natetinbite.com").replace(/\/$/, ""),
-    hero: { style: site.hero?.style === "collage" ? "collage" : "crossfade", photos: site.hero?.photos ?? [] },
+    hero: {
+      style: site.hero?.style === "collage" ? "collage" : "crossfade",
+      photos: site.hero?.photos ?? [],
+    },
     aboutShort: site.aboutShort ?? "",
     bio: site.bio ?? [],
     work: site.work ?? [],
@@ -135,6 +145,7 @@ export const getSite = cache(async (): Promise<SiteConfig> => {
       substackFeed: site.links?.substackFeed,
       linkedin: site.links?.linkedin ?? "https://www.linkedin.com/in/natetinbite/",
     },
+    substackImage: site.substackImage,
     sections: site.sections ?? ["highlights", "writing", "photos", "about"],
     useSnapshots: Boolean(site.useSnapshots),
   };
@@ -184,8 +195,16 @@ const getWorkbook = cache(async (): Promise<Sheets> => {
     return out;
   };
   return {
-    catalog: new Map(rows("Catalog").filter((r) => r["ID"]).map((r) => [r["ID"], r])),
-    photos: new Map(rows("Photos").filter((r) => r["Image ID"]).map((r) => [r["Image ID"], r])),
+    catalog: new Map(
+      rows("Catalog")
+        .filter((r) => r["ID"])
+        .map((r) => [r["ID"], r]),
+    ),
+    photos: new Map(
+      rows("Photos")
+        .filter((r) => r["Image ID"])
+        .map((r) => [r["Image ID"], r]),
+    ),
     writings: rows("My Writings"),
   };
 });
@@ -240,7 +259,13 @@ export async function getMedia(ref?: string, fallbackAlt = ""): Promise<Media | 
   };
 }
 
-type Sidecar = { caption?: string; date?: string | Date; alt?: string; order?: number; focus?: string };
+type Sidecar = {
+  caption?: string;
+  date?: string | Date;
+  alt?: string;
+  order?: number;
+  focus?: string;
+};
 
 async function readSidecar(key: string): Promise<Sidecar> {
   const base = key.replace(/\.[^.]+$/, "");
@@ -262,6 +287,7 @@ export const getHighlights = cache(async (): Promise<Highlight[]> => {
         body?: string | string[];
         image?: string;
         type?: string[];
+        documents?: (string | { src: string; alt?: string })[];
         sources?: string[];
         link?: string;
       }[]
@@ -282,9 +308,9 @@ export const getHighlights = cache(async (): Promise<Highlight[]> => {
     sorted
       .filter((h) => !overrides.hide?.includes(h.id))
       .map(async (h) => {
-        const sources = (
-          await Promise.all((h.sources ?? []).slice(0, 5).map((id) => getCatalogItem(id)))
-        ).filter((s): s is CatalogItem => Boolean(s));
+        const sources = (await Promise.all((h.sources ?? []).slice(0, 5).map((id) => getCatalogItem(id)))).filter(
+          (s): s is CatalogItem => Boolean(s),
+        );
         const imageRef = overrides.images?.[h.id] ?? h.image;
         return {
           id: h.id,
@@ -294,6 +320,13 @@ export const getHighlights = cache(async (): Promise<Highlight[]> => {
           body: Array.isArray(h.body) ? h.body : h.body ? [h.body] : [],
           image: await getMedia(imageRef, h.title),
           type: h.type,
+          documents: (
+            await Promise.all(
+              (h.documents ?? []).map((d) =>
+                typeof d === "string" ? getMedia(d, `Brief cover: ${h.title}`) : getMedia(d.src, d.alt ?? h.title),
+              ),
+            )
+          ).filter((m): m is Media => Boolean(m)),
           sources,
           href: h.link ?? `/work#${h.id}`,
         };
@@ -304,12 +337,7 @@ export const getHighlights = cache(async (): Promise<Highlight[]> => {
 export type WritingItem = CatalogItem & { snapshot?: Media };
 
 export const getSelectedWriting = cache(async (): Promise<WritingItem[]> => {
-  const [overrides, site, { writings }, manifest] = await Promise.all([
-    getOverrides(),
-    getSite(),
-    getWorkbook(),
-    getManifest(),
-  ]);
+  const [overrides, site, { writings }, manifest] = await Promise.all([getOverrides(), getSite(), getWorkbook(), getManifest()]);
   const ids = overrides.selectedWriting ?? [];
   const items = await Promise.all(
     ids.map(async (id) => {
@@ -332,11 +360,7 @@ export const getSelectedWriting = cache(async (): Promise<WritingItem[]> => {
 });
 
 export const getGallery = cache(async (): Promise<GalleryPhoto[]> => {
-  const [manifest, overrides, { photos: photoSheet }] = await Promise.all([
-    getManifest(),
-    getOverrides(),
-    getWorkbook(),
-  ]);
+  const [manifest, overrides, { photos: photoSheet }] = await Promise.all([getManifest(), getOverrides(), getWorkbook()]);
 
   // Your own photos: everything in content/photos.
   const own = await Promise.all(

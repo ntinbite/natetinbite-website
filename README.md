@@ -45,9 +45,15 @@ usually in about a minute. You can edit straight on github.com (open the file, c
 Open `content/highlights.yml`. Each highlight has a `title`, `years`, one `line` for the home tile,
 two or three sentences of `body` for the Work page, an `image`, and `sources`: catalog IDs, best
 first (the Work page shows up to five). `image` can be a file in `content/photos`
-(`photos/name.jpg`) or a catalog image ID (`IMG_011`). Leave it out to get a typographic tile; `type`
-sets the words on it. Reorder highlights by moving them in the file, or with `highlightOrder` in
+(`photos/name.jpg`) or a catalog image ID (`IMG_011`). For a filing or other document, put page
+images in `content/documents` and list them under `documents` instead: they show as sheets of
+paper. With neither, the tile is typographic and `type` sets the words on it. Reorder highlights by moving them in the file, or with `highlightOrder` in
 `content/overrides.yml`.
+
+### Substack tile photo
+
+`substackImage` in `content/site.yml` sets the photo behind the big Substack tile. Once a post on
+Substack has its own image, that image is shown instead.
 
 ### Change the bio
 
