@@ -1,7 +1,7 @@
 # Site-wide settings. Edit, commit and push: Vercel redeploys on its own.
 
 name: Nate Tinbite
-oneLiner: "Silver Spring, MD, raised, New York based. Law, policy, education, and writing."
+oneLiner: "Raised in Silver Spring, MD, and based in New York. Ed.M., Harvard University; B.A., Cornell University. Law, policy, education, and writing."
 url: https://natetinbite.com
 
 # Hero on the home page.
@@ -16,36 +16,40 @@ hero:
 
 # Two sentences for the About block on the home page.
 aboutShort: >-
-  I'm a Senior Vertical Performance Analyst at Strategic Education, Inc., working on
-  performance analytics and tuition and scholarship pricing for its healthcare universities.
-  I studied Government and Philosophy at Cornell and Education Policy and Statistics at Harvard.
+  Nate Tinbite is a Senior Vertical Performance Manager at Strategic Education, Inc.,
+  overseeing performance analytics and tuition and scholarship pricing for its healthcare
+  universities. Nate studied Government and Philosophy at Cornell and Education Policy and
+  Statistics at Harvard.
 
 # The About page. Each item in bio is a paragraph.
 bio:
   - >-
-    I grew up in Silver Spring, Maryland, and now live in New York. At 17 I was elected
-    Student Member of the Montgomery County Board of Education with 54,337 votes.
+    Nate Tinbite grew up in Silver Spring, Maryland, and now lives in New York. Outside of
+    work, Nate spends time cycling, writing and traveling.
   - >-
-    Today I'm a Senior Vertical Performance Analyst at Strategic Education, Inc., where I
-    work on performance analytics and on tuition and scholarship pricing and strategy for its
-    healthcare universities. I also founded and led AccredIt, an edtech company that automated
+    Nate is a Senior Vertical Performance Manager at Strategic Education, Inc., overseeing
+    performance analytics and tuition and scholarship pricing and strategy for its healthcare
+    universities. Nate also founded and led AccredIt, an edtech company that automated
     regulatory compliance for schools.
 
 work:
-  - role: Senior Vertical Performance Analyst
+  - role: Senior Vertical Performance Manager
     org: Strategic Education, Inc.
-    note: Performance analytics, and tuition and scholarship pricing and strategy for its healthcare universities.
+    note: Oversees performance analytics, and tuition and scholarship pricing and strategy, for its healthcare universities.
   - role: Founder
     org: AccredIt
     note: An edtech company that automated regulatory compliance for schools.
 
 education:
   - school: Harvard University
-    degree: Master's, Education Policy and Statistics
+    degree: Ed.M., Education Policy and Statistics
   - school: Cornell University
     degree: B.A., Government and Philosophy
 
+# Photo on the About page.
 aboutPhoto: IMG_017
+# Headshot in the About block at the bottom of the home page.
+homePhoto: portraits/headshot.jpg
 
 links:
   substack: https://substack.com/@natetinbite

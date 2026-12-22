@@ -12,35 +12,35 @@
 #   sources  catalog IDs, best first. The Work page shows up to 5 as link cards.
 #   link     where the home tile goes (defaults to /work#id)
 
-- id: board
-  title: Student Member of the Board
-  years: 2019–2020
-  line: Elected to the Montgomery County Board of Education at 17, with 54,337 votes.
+- id: work
+  title: Work and education
+  line: Strategic Education, AccredIt, Cornell and Harvard.
   body:
     - >-
-      In 2019 I was elected the 42nd Student Member of the Montgomery County Board of
-      Education, with 54,337 votes.
+      I'm a Senior Vertical Performance Manager at Strategic Education, Inc., where I oversee
+      performance analytics and tuition and scholarship pricing for its healthcare universities.
+      I also founded and led AccredIt, an edtech company that automated regulatory compliance
+      for schools.
     - >-
-      On the board I proposed letting school sports count toward PE credit, pushed for
-      driver's education partnerships, and was part of the debate over school resource
-      officers. In 2024 I testified before the Maryland House Ways and Means Committee for
-      the state's driver's education grant bill, HB 532.
-  image: IMG_011
-  sources: [CAT-017, CAT-030, CAT-086, CAT-119, CAT-065]
+      I studied Government and Philosophy at Cornell and Education Policy and Statistics at
+      Harvard.
+  image: photos/steps.jpg
+  link: /about
 
-- id: gun-violence
-  title: Gun violence prevention
-  years: 2018–2022
-  line: Walkouts, March For Our Lives, and four years of pushing Maryland to act.
+- id: writing
+  title: Writing
+  years: 2018–now
+  line: Op-eds in The Washington Post and a column in Bethesda Magazine.
   body:
     - >-
-      In 2018 I spoke at the National Walkout Day rally on Capitol Hill and joined
-      Montgomery County's student leaders at March For Our Lives.
+      I've written for The Washington Post on school segregation in Montgomery County and on
+      gun violence in Maryland.
     - >-
-      I kept at it with an open letter to young Hill staffers in Roll Call and, in 2022, a
-      Washington Post op-ed on how little had changed in Maryland since our first protest.
-  image: IMG_002
-  sources: [CAT-005, CAT-002, CAT-004, CAT-104, CAT-147]
+      From 2020 to 2022 I co-wrote Rising Voices, an opinion column in Bethesda Magazine.
+      New writing is on Substack.
+  image: photos/board.jpg
+  type: ["The Washington Post", "Bethesda Magazine", "Substack"]
+  sources: [CAT-128, CAT-147, CAT-187, CAT-162, CAT-081]
 
 - id: supreme-court
   title: Supreme Court amicus brief
@@ -72,30 +72,32 @@
   image: IMG_003
   sources: [CAT-150, CAT-100]
 
-- id: writing
-  title: Writing
-  years: 2018–now
-  line: Op-eds in The Washington Post and a column in Bethesda Magazine.
+- id: board
+  title: Student Member of the Board
+  years: 2019–2020
+  line: Elected to the Montgomery County Board of Education at 17, with 54,337 votes.
   body:
     - >-
-      I've written for The Washington Post on school segregation in Montgomery County and on
-      gun violence in Maryland.
+      In 2019 I was elected the 42nd Student Member of the Montgomery County Board of
+      Education, with 54,337 votes.
     - >-
-      From 2020 to 2022 I co-wrote Rising Voices, an opinion column in Bethesda Magazine.
-      New writing is on Substack.
-  image: photos/board.jpg
-  type: ["The Washington Post", "Bethesda Magazine", "Substack"]
-  sources: [CAT-128, CAT-147, CAT-187, CAT-162, CAT-081]
+      On the board I proposed letting school sports count toward PE credit, pushed for
+      driver's education partnerships, and was part of the debate over school resource
+      officers. In 2024 I testified before the Maryland House Ways and Means Committee for
+      the state's driver's education grant bill, HB 532.
+  image: IMG_011
+  sources: [CAT-017, CAT-030, CAT-086, CAT-119, CAT-065]
 
-- id: work
-  title: Work and education
-  line: Strategic Education, AccredIt, Cornell and Harvard.
+- id: gun-violence
+  title: Gun violence prevention
+  years: 2018–2022
+  line: Walkouts, March For Our Lives, and four years of pushing Maryland to act.
   body:
     - >-
-      I'm a Senior Vertical Performance Analyst at Strategic Education, Inc., and founded
-      and led AccredIt, an edtech company that automated regulatory compliance for schools.
+      In 2018 I spoke at the National Walkout Day rally on Capitol Hill and joined
+      Montgomery County's student leaders at March For Our Lives.
     - >-
-      I studied Government and Philosophy at Cornell and Education Policy and Statistics at
-      Harvard.
-  image: photos/steps.jpg
-  link: /about
+      I kept at it with an open letter to young Hill staffers in Roll Call and, in 2022, a
+      Washington Post op-ed on how little had changed in Maryland since our first protest.
+  image: IMG_002
+  sources: [CAT-005, CAT-002, CAT-004, CAT-104, CAT-147]

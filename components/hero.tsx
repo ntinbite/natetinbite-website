@@ -58,9 +58,14 @@ function Title({ name, oneLiner, light }: { name: string; oneLiner: string; ligh
         initial={reduce ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        className={`mt-6 max-w-md text-[1.02rem] leading-relaxed sm:text-lg ${light ? "text-white/80" : "text-muted"}`}
+        className={`mt-6 max-w-xl text-[0.94rem] leading-relaxed sm:text-lg ${light ? "text-white/80" : "text-muted"}`}
       >
-        {oneLiner}
+        {/* Each sentence on its own line. */}
+        {oneLiner.split(/(?<=\.)\s+(?=[A-Z])/).map((line) => (
+          <span key={line} className="block">
+            {line}
+          </span>
+        ))}
       </motion.p>
     </div>
   );

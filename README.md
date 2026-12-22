@@ -16,7 +16,9 @@ usually in about a minute. You can edit straight on github.com (open the file, c
 | Hero photos, or crossfade vs. collage | `hero:` in `content/site.yml` |
 | A highlight's title, years, line, text or links | `content/highlights.yml` |
 | A highlight's image | `image:` in `content/highlights.yml` (or `images:` in `content/overrides.yml`) |
-| Selected writing | `selectedWriting:` in `content/overrides.yml` |
+| Pieces on the Writing page | `writing:` in `content/overrides.yml` (catalog IDs; sorted newest first) |
+| The 3 pieces on the home page | `selectedWriting:` in `content/overrides.yml` |
+| Headshot on the home page | `homePhoto:` in `content/site.yml` (files in `content/portraits`) |
 | A catalog item's title or publication | `retitle:` in `content/overrides.yml` |
 | Hide a catalog item everywhere | `hide:` in `content/overrides.yml` |
 | News photos in the gallery | `galleryOutletPhotos:` in `content/overrides.yml` |

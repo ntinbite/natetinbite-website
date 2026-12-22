@@ -32,6 +32,7 @@ export type SiteConfig = {
   work: { role: string; org: string; note?: string }[];
   education: { school: string; degree: string }[];
   aboutPhoto?: string;
+  homePhoto?: string;
   links: { substack: string; substackFeed?: string; linkedin: string };
   substackImage?: string;
   sections: string[];
@@ -44,7 +45,11 @@ export type CatalogItem = {
   publication: string;
   url: string;
   year?: string;
+  /** Sortable date as far as the catalog knows it: "2021-06-19", "2021-12" or "2021". */
+  date?: string;
   paywalled: boolean;
+  /** Written with others (the catalog's Type says co-authored, or it ran in a shared column). */
+  coauthored: boolean;
   imageIds: string[];
 };
 
@@ -74,6 +79,7 @@ type Overrides = {
   images?: Record<string, string>;
   highlightOrder?: string[];
   selectedWriting?: string[];
+  writing?: string[];
   galleryOutletPhotos?: {
     id: string;
     caption?: string;
@@ -114,13 +120,23 @@ export function yearOf(raw?: string | Date | null): string | undefined {
 }
 
 /** "The Washington Post (Opinions)" -> "The Washington Post" */
+function dateOf(raw?: string | Date | null): string | undefined {
+  if (!raw) return undefined;
+  const s = raw instanceof Date ? raw.toISOString() : String(raw);
+  const m = s.match(/\b(?:19|20)\d{2}(?:-\d{2}(?:-\d{2})?)?\b/);
+  return m ? m[0] : undefined;
+}
+
 function cleanPublication(raw: string): string {
   return raw.split(/ \(|;| \/ | - /)[0].trim();
 }
 
 /** Drops a trailing "(Opinion)" style note from a title. */
 function cleanTitle(raw: string): string {
-  return raw.replace(/\s*\((?:Opinion|[^()]*segment)\)\s*$/i, "").trim();
+  return raw
+    .replace(/\s*\((?:Opinion|[^()]*segment)\)\s*$/i, "")
+    .replace(/^Opinion(?:\s*\(Rising Voices\))?:\s*/i, "")
+    .trim();
 }
 
 /* ---------- loaders ---------- */
@@ -140,6 +156,7 @@ export const getSite = cache(async (): Promise<SiteConfig> => {
     work: site.work ?? [],
     education: site.education ?? [],
     aboutPhoto: site.aboutPhoto,
+    homePhoto: site.homePhoto,
     links: {
       substack: site.links?.substack ?? "https://substack.com/@natetinbite",
       substackFeed: site.links?.substackFeed,
@@ -221,7 +238,9 @@ export async function getCatalogItem(id: string): Promise<CatalogItem | undefine
     publication: o.publication ?? cleanPublication(row["Source/Publication"] ?? ""),
     url: row["URL"],
     year: yearOf(row["Date published"]),
+    date: dateOf(row["Date published"]),
     paywalled: /^y/i.test(row["Paywalled?"] ?? ""),
+    coauthored: /co-?authored|column/i.test(row["Type"] ?? ""),
     imageIds: (row["Linked image IDs"] ?? "").split(/[;,\s]+/).filter(Boolean),
   };
 }
@@ -357,6 +376,15 @@ export const getSelectedWriting = cache(async (): Promise<WritingItem[]> => {
     }),
   );
   return items.filter((i): i is NonNullable<typeof i> => Boolean(i));
+});
+
+/** Everything Nate wrote or co-wrote (overrides.yml "writing"), newest first. */
+export const getAllWriting = cache(async (): Promise<CatalogItem[]> => {
+  const overrides = await getOverrides();
+  const items = (await Promise.all((overrides.writing ?? []).map((id) => getCatalogItem(id)))).filter((i): i is CatalogItem =>
+    Boolean(i),
+  );
+  return items.sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
 });
 
 export const getGallery = cache(async (): Promise<GalleryPhoto[]> => {

@@ -19,7 +19,7 @@ export default async function Home() {
     getSelectedWriting(),
     getPhotoStrip(8),
     getSubstackPosts(site.links.substackFeed, 1),
-    getMedia(site.aboutPhoto, site.name),
+    getMedia(site.homePhoto ?? site.aboutPhoto, `Headshot of ${site.name}`),
     getMedia(site.substackImage, site.name),
   ]);
 

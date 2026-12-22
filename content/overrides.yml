@@ -19,8 +19,7 @@ images: {}
 # Reorder highlights: list ids in the order you want. Empty keeps highlights.yml order.
 highlightOrder: []
 
-# "Selected" pieces on the Writing page (6 to 8), in this order. The first 3 also show on
-# the home page.
+# Pieces featured on the home page: the first 3 show beside the Substack tile.
 selectedWriting:
   - CAT-147
   - CAT-128
@@ -30,6 +29,36 @@ selectedWriting:
   - CAT-162
   - CAT-081
   - CAT-065
+
+# Everything on the Writing page: pieces Nate wrote or co-wrote, by catalog ID. The page sorts
+# them newest first and marks co-authored ones (from the catalog's Type column). Amicus briefs
+# he co-signed are on the Work page instead.
+writing:
+  - CAT-065 # HB 532 testimony, Maryland General Assembly
+  - CAT-147 # The Washington Post
+  - CAT-128 # The Washington Post
+  - CAT-104 # Roll Call
+  # Bethesda Magazine (Rising Voices and earlier co-written columns)
+  - CAT-081
+  - CAT-187
+  - CAT-167
+  - CAT-057
+  - CAT-166
+  - CAT-165
+  - CAT-164
+  - CAT-082
+  - CAT-083
+  - CAT-062
+  - CAT-112
+  - CAT-063
+  - CAT-115
+  - CAT-114
+  - CAT-163
+  - CAT-162
+  - CAT-084
+  - CAT-108
+  - CAT-113
+  - CAT-064
 
 # Photos from news outlets (the Photos sheet in the catalog) appear in the gallery only if
 # listed here. caption, credit and date are optional.

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { getMedia, getSelectedWriting, getSite } from "@/lib/content";
+import { getAllWriting, getMedia, getSite } from "@/lib/content";
 import { getSubstackPosts } from "@/lib/substack";
 import { Reveal } from "@/components/reveal";
 import { SubstackFeature } from "@/components/writing";
@@ -9,7 +9,7 @@ import { ArrowUpRight } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "Writing",
-  description: "New writing on Substack, and selected pieces from The Washington Post, Bethesda Magazine and more.",
+  description: "New writing on Substack, and published pieces in The Washington Post, Roll Call, Bethesda Magazine and more.",
   alternates: { canonical: "/writing" },
 };
 
@@ -18,9 +18,9 @@ export const revalidate = 3600;
 
 export default async function WritingPage() {
   const site = await getSite();
-  const [posts, selected, substackImage] = await Promise.all([
+  const [posts, published, substackImage] = await Promise.all([
     getSubstackPosts(site.links.substackFeed, 6),
-    getSelectedWriting(),
+    getAllWriting(),
     getMedia(site.substackImage, site.name),
   ]);
   const [latest, ...rest] = posts;
@@ -79,41 +79,30 @@ export default async function WritingPage() {
         )}
       </section>
 
-      <section aria-labelledby="selected" className="mt-24 sm:mt-32">
+      <section aria-labelledby="published" className="mt-24 sm:mt-32">
         <Reveal>
-          <SectionHead id="selected" label="Selected" />
+          <SectionHead id="published" label="Published" />
         </Reveal>
         <ul className="-mt-8 sm:-mt-10">
-          {selected.map((item, i) => (
-            <Reveal as="li" key={item.id} delay={0.04 * i} className="border-b border-line">
+          {published.map((item, i) => (
+            <Reveal as="li" key={item.id} delay={Math.min(i, 6) * 0.04} className="border-b border-line">
               <a
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group grid grid-cols-1 items-baseline gap-x-8 gap-y-1.5 py-6 sm:grid-cols-12 sm:py-7"
               >
-                <span className="flex items-center gap-2 text-sm text-muted sm:col-span-3">{item.publication}</span>
-                <span className="flex items-start gap-4 sm:col-span-8">
-                  {item.snapshot && (
-                    <span className="relative hidden aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-md bg-raised sm:block">
-                      <Image
-                        src={item.snapshot.src}
-                        alt={item.snapshot.alt}
-                        fill
-                        sizes="96px"
-                        quality={70}
-                        className="object-cover object-top"
-                      />
+                <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted sm:col-span-3 sm:flex-col sm:items-start">
+                  <span>{item.publication}</span>
+                  {item.coauthored && <span className="text-[0.8rem] text-faint">Co-authored</span>}
+                </span>
+                <span className="font-serif text-[1.45rem] leading-[1.15] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5 sm:col-span-8 sm:text-[1.7rem]">
+                  {item.title}
+                  {item.paywalled && (
+                    <span className="ml-3 inline-block align-middle">
+                      <PaywallTag />
                     </span>
                   )}
-                  <span className="font-serif text-[1.45rem] leading-[1.15] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5 sm:text-[1.7rem]">
-                    {item.title}
-                    {item.paywalled && (
-                      <span className="ml-3 inline-block align-middle">
-                        <PaywallTag />
-                      </span>
-                    )}
-                  </span>
                 </span>
                 <span className="flex items-center justify-between gap-3 text-sm tabular-nums text-muted sm:col-span-1 sm:justify-end">
                   {item.year}
