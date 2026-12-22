@@ -72,14 +72,14 @@ export default async function Home() {
         <Reveal>
           <SectionHead label="About" />
         </Reveal>
-        <div className="grid grid-cols-1 items-end gap-8 md:grid-cols-12">
+        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
           <Reveal className="md:col-span-8">
-            <p className="font-serif text-[clamp(1.7rem,3.4vw,2.6rem)] leading-[1.18] tracking-[-0.005em]">{site.aboutShort}</p>
+            <p className="font-serif text-[clamp(1.4rem,2.5vw,1.95rem)] leading-[1.25] tracking-[-0.005em]">{site.aboutShort}</p>
             <Link
               href="/about"
               className="lift-soft group mt-8 inline-flex items-center gap-2 rounded-full border border-line bg-card px-5 py-2.5 text-sm hover:border-fg/20"
             >
-              More about me
+              More about Nate
               <span className="transition-transform duration-300 group-hover:translate-x-0.5">→</span>
             </Link>
           </Reveal>

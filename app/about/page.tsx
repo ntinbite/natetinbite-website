@@ -6,7 +6,7 @@ import { LinkedInIcon, SubstackIcon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Nate Tinbite: Strategic Education, AccredIt, Cornell and Harvard.",
+  description: "Nate Tinbite: Strategic Education, AccredIt, Cornell University and Harvard University.",
   alternates: { canonical: "/about" },
 };
 
