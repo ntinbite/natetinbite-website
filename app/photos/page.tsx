@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { getGallery } from "@/lib/content";
 import { Gallery } from "@/components/gallery";
 import { Reveal } from "@/components/reveal";
 
-export const metadata: Metadata = {
-  title: "Photos",
-  description: "Photos of Nate Tinbite.",
-  alternates: { canonical: "/photos" },
-};
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("Photos", "Photos of Nate Tinbite.", "/photos");
+}
 
 export default async function PhotosPage() {
   const photos = await getGallery();

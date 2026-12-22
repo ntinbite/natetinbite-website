@@ -7,6 +7,7 @@ import { HighlightTile, SectionHead } from "@/components/tiles";
 import { Reveal } from "@/components/reveal";
 import { SubstackFeature, WritingCard } from "@/components/writing";
 import { PhotoStrip } from "@/components/photo-strip";
+import { jsonLdScript, personJsonLd } from "@/lib/seo";
 
 // Re-check the Substack feed about once an hour.
 export const revalidate = 3600;
@@ -22,6 +23,7 @@ export default async function Home() {
     getMedia(site.homePhoto ?? site.aboutPhoto, `Headshot of ${site.name}`),
     getMedia(site.substackImage, site.name),
   ]);
+  const jsonLd = await personJsonLd();
 
   const sections: Record<string, React.ReactNode> = {
     highlights: (
@@ -107,6 +109,7 @@ export default async function Home() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(jsonLd)} />
       <Hero name={site.name} oneLiner={site.oneLiner} photos={heroPhotos} style={site.hero.style} />
       <div className="flex flex-col gap-32 pt-24 sm:gap-44 sm:pt-36">{site.sections.map((s) => sections[s]).filter(Boolean)}</div>
     </>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { getHighlights } from "@/lib/content";
@@ -6,11 +7,13 @@ import { Reveal } from "@/components/reveal";
 import { DocumentArt, PaywallTag, TypeArt } from "@/components/tiles";
 import { ArrowUpRight } from "@/components/icons";
 
-export const metadata: Metadata = {
-  title: "Work",
-  description: "The big things: the school board, gun violence prevention, a Supreme Court brief, writing and more.",
-  alternates: { canonical: "/work" },
-};
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata(
+    "Work",
+    "The big things: the school board, gun violence prevention, a Supreme Court brief, writing and more.",
+    "/work",
+  );
+}
 
 export default async function WorkPage() {
   const highlights = await getHighlights();

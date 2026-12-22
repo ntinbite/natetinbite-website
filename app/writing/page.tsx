@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { getAllWriting, getMedia, getSite } from "@/lib/content";
 import { getSubstackPosts } from "@/lib/substack";
@@ -7,11 +8,13 @@ import { SubstackFeature } from "@/components/writing";
 import { PaywallTag, SectionHead } from "@/components/tiles";
 import { ArrowUpRight } from "@/components/icons";
 
-export const metadata: Metadata = {
-  title: "Writing",
-  description: "New writing on Substack, and published pieces in The Washington Post, Roll Call, Bethesda Magazine and more.",
-  alternates: { canonical: "/writing" },
-};
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata(
+    "Writing",
+    "New writing on Substack, and published pieces in The Washington Post, Roll Call, Bethesda Magazine and more.",
+    "/writing",
+  );
+}
 
 // Pull new Substack posts about once an hour.
 export const revalidate = 3600;

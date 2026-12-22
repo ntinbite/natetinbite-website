@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { getMedia, getSite } from "@/lib/content";
 import { Reveal } from "@/components/reveal";
 import { LinkedInIcon, SubstackIcon } from "@/components/icons";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "Nate Tinbite: Strategic Education, AccredIt, Cornell University and Harvard University.",
-  alternates: { canonical: "/about" },
-};
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata(
+    "About",
+    "Nate Tinbite is a Senior Vertical Performance Manager at Strategic Education, Inc., and a graduate of Cornell University and Harvard University.",
+    "/about",
+  );
+}
 
 export default async function AboutPage() {
   const site = await getSite();
