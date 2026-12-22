@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default async function AboutPage() {
   const site = await getSite();
-  const photo = await getMedia(site.aboutPhoto, site.name);
+  const photo = await getMedia(site.aboutPhoto, `Headshot of ${site.name}`);
 
   return (
     <div className="mx-auto max-w-6xl px-5 pt-32 sm:px-8 sm:pt-40">

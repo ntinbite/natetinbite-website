@@ -18,18 +18,18 @@ hero:
 aboutShort: >-
   Nate Tinbite is a Senior Vertical Performance Manager at Strategic Education, Inc.,
   overseeing performance analytics and tuition and scholarship pricing for its healthcare
-  universities. Nate studied Government and Philosophy at Cornell and Education Policy and
+  universities. He studied Government and Philosophy at Cornell and Education Policy and
   Statistics at Harvard.
 
 # The About page. Each item in bio is a paragraph.
 bio:
   - >-
     Nate Tinbite grew up in Silver Spring, Maryland, and now lives in New York. Outside of
-    work, Nate spends time cycling, writing and traveling.
+    work, he spends his time cycling, writing and traveling.
   - >-
-    Nate is a Senior Vertical Performance Manager at Strategic Education, Inc., overseeing
+    He is a Senior Vertical Performance Manager at Strategic Education, Inc., overseeing
     performance analytics and tuition and scholarship pricing and strategy for its healthcare
-    universities. Nate also founded and led AccredIt, an edtech company that automated
+    universities. He also founded and led AccredIt, an edtech company that automated
     regulatory compliance for schools.
 
 work:
@@ -46,10 +46,8 @@ education:
   - school: Cornell University
     degree: B.A., Government and Philosophy
 
-# Photo on the About page.
-aboutPhoto: IMG_017
-# Headshot in the About block at the bottom of the home page.
-homePhoto: portraits/headshot.jpg
+# Headshot on the About page and in the About block at the bottom of the home page.
+aboutPhoto: portraits/headshot.jpg
 
 links:
   substack: https://substack.com/@natetinbite

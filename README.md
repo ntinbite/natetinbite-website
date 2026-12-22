@@ -18,7 +18,7 @@ usually in about a minute. You can edit straight on github.com (open the file, c
 | A highlight's image | `image:` in `content/highlights.yml` (or `images:` in `content/overrides.yml`) |
 | Pieces on the Writing page | `writing:` in `content/overrides.yml` (catalog IDs; sorted newest first) |
 | The 3 pieces on the home page | `selectedWriting:` in `content/overrides.yml` |
-| Headshot on the home page | `homePhoto:` in `content/site.yml` (files in `content/portraits`) |
+| Headshot (About page and home page) | `aboutPhoto:` in `content/site.yml` (files in `content/portraits`); `homePhoto:` overrides it on the home page only |
 | A catalog item's title or publication | `retitle:` in `content/overrides.yml` |
 | Hide a catalog item everywhere | `hide:` in `content/overrides.yml` |
 | News photos in the gallery | `galleryOutletPhotos:` in `content/overrides.yml` |
