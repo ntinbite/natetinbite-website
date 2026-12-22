@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Instrument_Serif } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import { getSite } from "@/lib/content";
@@ -67,6 +68,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           </main>
           <Footer name={site.name} substack={site.links.substack} linkedin={site.links.linkedin} />
         </Providers>
+        <Analytics />
       </body>
     </html>
   );
